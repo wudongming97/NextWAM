@@ -1,0 +1,14 @@
+/.venv/
+/data/
+/checkpoints/
+/runs/
+/outputs/
+/wandb/
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.DS_Store

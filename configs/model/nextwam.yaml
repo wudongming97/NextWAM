@@ -1,0 +1,70 @@
+_target_: nextwam.runtime.create_nextwam
+
+model_path: checkpoints/Lance/Lance_3B
+vit_path: checkpoints/Lance/Qwen2.5-VL-ViT
+vae_path: checkpoints/Lance/Wan2.2_VAE.pth
+
+visual_und: true
+visual_gen: true
+latent_patch_size: [1, 1, 1]
+max_latent_size: 64
+max_num_frames: 1
+timestep_shift: 4.0
+validation_timestep_shift: 3.0
+validation_num_timesteps: 10
+
+vit_max_num_patch_per_side: 70
+vit_attn_implementation: flash_attention_2
+connector_act: gelu_pytorch_tanh
+interpolate_pos: false
+vit_type: qwen_2_5_vl_original
+layer_module: Qwen2MoTDecoderLayer
+llm_qk_norm: true
+llm_qk_norm_und: true
+llm_qk_norm_gen: true
+tie_word_embeddings: false
+copy_init_moe: true
+load_from_lance_checkpoint: true
+init_from_vlm_checkpoint: false
+
+freeze_llm: false
+freeze_llm_embed_tokens: true
+freeze_und_params: false
+freeze_und: false
+freeze_vit: true
+freeze_vae: true
+
+mse_weight: 1.0
+ce_weight: 0.25
+use_ema: false
+ema_decay: 0.9999
+ema_start_steps: 0
+
+action_dit_pretrained_path: null
+skip_action_dit_load_from_pretrain: true
+zero_init_action_head: true
+proprio_dim: 8
+action_dit_config:
+  action_dim: ${data.train.processor.action_output_dim}
+  hidden_dim: 512
+  ffn_dim: 2048
+  num_heads: 16
+  attn_head_dim: 128
+  num_layers: 36
+  text_dim: 2048
+  freq_dim: 256
+  eps: 1.0e-06
+  use_gradient_checkpointing: true
+
+action_train_shift: 5.0
+action_infer_shift: 5.0
+action_num_train_timesteps: 1000
+# `wan_shifted` preserves the original scheduler. Override with
+# `model.action_flow_mode=beta_uniform` for Beta time sampling, unweighted FM
+# loss, and a uniform inference schedule.
+action_flow_mode: wan_shifted
+
+loss_lambda_image: 1.0
+loss_lambda_action: 1.0
+mot_action_attends: condition
+detach_lance_context: false

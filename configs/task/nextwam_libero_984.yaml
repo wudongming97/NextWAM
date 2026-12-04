@@ -1,0 +1,47 @@
+# @package _global_
+
+defaults:
+  - override /data: libero_2cam
+  - override /model: nextwam
+  - _self_
+
+data:
+  train:
+    image_sample_indices: [0, -1]
+    return_action_state: true
+    return_text_context: false
+    skip_padded_video_endpoints: false
+    vae_posterior_cache_dir: null
+    vae_posterior_cache_vae_path: null
+    max_padding_retry: 100
+    processor:
+      image_obs_steps: 2
+
+learning_rate: 1.0e-4
+min_lr: 1.0e-6
+weight_decay: 0.0
+adam_beta1: 0.9
+adam_beta2: 0.95
+adam_eps: 1.0e-15
+warmup_steps: 500
+lr_scheduler_type: cosine
+max_grad_norm: 1.0
+mixed_precision: bf16
+
+seed: 42
+batch_size: 8
+gradient_accumulation_steps: 2
+num_epochs: 10
+num_workers: 12
+prefetch_factor: 4
+persistent_workers: true
+log_every: 10
+save_every: 1000
+eval_every: 1000
+resume: null
+wandb:
+  enabled: true
+  project: NextWAM
+  name: nextwam_libero_984
+tensorboard:
+  enabled: false
